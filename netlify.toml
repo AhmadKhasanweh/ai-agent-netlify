@@ -1,0 +1,24 @@
+[build]
+  command = "npm run build"
+  publish = "./dist"
+  functions = "./functions"
+
+[dev]
+  command = "netlify dev"
+  port = 8888
+  publish = "dist"
+  targetPort = 8888
+  framework = "#custom"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+  force = true
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["@netlify/functions"]
+
+[build.environment]
+  NODE_VERSION = "18"
