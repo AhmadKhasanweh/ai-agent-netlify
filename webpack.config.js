@@ -21,6 +21,5 @@ module.exports = {
   output: {
     filename: '[name].js',
     path: path.resolve(__dirname, 'functions'),
-    libraryTarget: 'commonjs2',
   },
 };

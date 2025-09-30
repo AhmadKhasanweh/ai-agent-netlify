@@ -7,12 +7,12 @@
   command = "netlify dev"
   port = 8888
   publish = "dist"
-  targetPort = 8888
+  targetPort = 3000
   framework = "#custom"
 
 [[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
+  from = "/*"
+  to = "/api/:splat"
   status = 200
   force = true
 

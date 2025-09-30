@@ -4,11 +4,9 @@ const { handler } = require('./functions/api');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware to parse JSON bodies
 app.use(express.json());
 
-// Route to test the Netlify function
-app.all('/.netlify/functions/api', async (req, res) => {
+app.all('/api', async (req, res) => {
   try {
     const event = {
       httpMethod: req.method,
@@ -20,14 +18,12 @@ app.all('/.netlify/functions/api', async (req, res) => {
 
     const result = await handler(event);
     
-    // Set headers
     if (result.headers) {
       Object.entries(result.headers).forEach(([key, value]) => {
         res.setHeader(key, value);
       });
     }
     
-    // Send response
     res.status(result.statusCode).send(JSON.parse(result.body));
   } catch (error) {
     console.error('Error in handler:', error);
@@ -38,8 +34,7 @@ app.all('/.netlify/functions/api', async (req, res) => {
   }
 });
 
-// Start the server
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
-  console.log(`Test the function at http://localhost:${PORT}/.netlify/functions/api`);
+  console.log(`Test the function at http://localhost:${PORT}/api`);
 });
